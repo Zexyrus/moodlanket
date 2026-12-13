@@ -1,0 +1,30 @@
+app-id: com.zexyrus.Moodlanket
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: moodlanket
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.portal.Desktop
+modules:
+  - name: moodlanket
+    buildsystem: simple
+    build-commands:
+      - install -D -m 0755 bin/moodlanket /app/bin/moodlanket
+      - install -d /app/lib/moodlanket
+      - cp -a moodlanket /app/lib/moodlanket/moodlanket
+      - install -d /app/share/moodlanket
+      - cp -a data/. /app/share/moodlanket/
+      - install -D -m 0644 data/com.zexyrus.Moodlanket.desktop /app/share/applications/com.zexyrus.Moodlanket.desktop
+      - install -D -m 0644 data/com.zexyrus.Moodlanket.metainfo.xml /app/share/metainfo/com.zexyrus.Moodlanket.metainfo.xml
+      - install -D -m 0644 data/icons/com.zexyrus.Moodlanket.svg /app/share/icons/hicolor/scalable/apps/com.zexyrus.Moodlanket.svg
+      - install -D -m 0644 data/icons/com.zexyrus.Moodlanket.svg /app/share/icons/hicolor/symbolic/apps/com.zexyrus.Moodlanket-symbolic.svg
+      - install -D -m 0644 LICENSE /app/share/licenses/com.zexyrus.Moodlanket/LICENSE
+      - install -D -m 0644 README.md /app/share/doc/com.zexyrus.Moodlanket/README.md
+    sources:
+      - type: dir
+        path: ..

@@ -1,0 +1,99 @@
+name: Build desktop release assets
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  linux-flatpak:
+    name: Linux Flatpak bundle
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+      - name: Install Flatpak build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install --noninteractive -y flathub org.gnome.Platform//48 org.gnome.Sdk//48
+      - name: Build Flatpak bundle
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          flatpak-builder --force-clean --default-branch=stable --install-deps-from=flathub --repo=.flatpak-repo .flatpak-build flatpak/com.zexyrus.Moodlanket.yml
+          flatpak build-bundle .flatpak-repo "Moodlanket-${TAG_NAME}-linux-x86_64.flatpak" com.zexyrus.Moodlanket stable --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
+      - name: Upload Flatpak to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG_NAME" "Moodlanket-${TAG_NAME}-linux-x86_64.flatpak" --clobber
+
+  windows-exe:
+    name: Windows portable executable
+    runs-on: windows-latest
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+      - name: Install GTK4, libadwaita, GStreamer and Python (MSYS2 UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-gstreamer
+            mingw-w64-ucrt-x86_64-gst-plugins-base
+            mingw-w64-ucrt-x86_64-gst-plugins-good
+      - name: Assemble portable GTK runtime and create Moodlanket.exe
+        shell: msys2 {0}
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip pyinstaller
+          runtime="$PWD/build/windows-runtime/runtime"
+          mkdir -p "$runtime/bin" "$runtime/lib" "$runtime/libexec" "$runtime/share"
+          cp -a /ucrt64/bin/*.dll "$runtime/bin/"
+          cp -a /ucrt64/lib/girepository-1.0 "$runtime/lib/"
+          cp -a /ucrt64/lib/gstreamer-1.0 "$runtime/lib/"
+          if [ -d /ucrt64/lib/gio/modules ]; then cp -a /ucrt64/lib/gio "$runtime/lib/"; fi
+          if [ -d /ucrt64/lib/gdk-pixbuf-2.0 ]; then cp -a /ucrt64/lib/gdk-pixbuf-2.0 "$runtime/lib/"; fi
+          if [ -d /ucrt64/libexec/gstreamer-1.0 ]; then cp -a /ucrt64/libexec/gstreamer-1.0 "$runtime/libexec/"; fi
+          cp -a /ucrt64/share/. "$runtime/share/"
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name Moodlanket \
+            --collect-all gi \
+            --hidden-import=gi._gi \
+            --hidden-import=gi.repository.Gtk \
+            --hidden-import=gi.repository.Adw \
+            --hidden-import=gi.repository.Gst \
+            --add-data "data;data" \
+            --add-data "LICENSE;licenses" \
+            --add-data "README.md;licenses" \
+            --add-data "build/windows-runtime/runtime;runtime" \
+            windows_launcher.py
+          cp dist/Moodlanket.exe "Moodlanket-${TAG_NAME}-windows-x64.exe"
+          mkdir -p release
+          cp dist/Moodlanket.exe release/Moodlanket.exe
+          cp LICENSE README.md data/sounds/ASSET-LICENSING.md release/
+          python - <<'PY'
+          import os, shutil
+          tag = os.environ["TAG_NAME"]
+          shutil.make_archive(f"Moodlanket-{tag}-windows-x64-portable", "zip", "release")
+          PY
+      - name: Upload Windows executable and portable ZIP
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload $env:TAG_NAME "Moodlanket-$env:TAG_NAME-windows-x64.exe" "Moodlanket-$env:TAG_NAME-windows-x64-portable.zip" --clobber

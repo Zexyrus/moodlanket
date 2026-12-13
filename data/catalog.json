@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "moodist:nature",
+      "name": "Nature",
+      "icon": "🌿",
+      "sounds": [
+        {
+          "id": "moodist:nature/campfire",
+          "name": "Campfire",
+          "file": "moodist/nature/campfire.mp3",
+          "icon": "🔥"
+        },
+        {
+          "id": "moodist:nature/droplets",
+          "name": "Droplets",
+          "file": "moodist/nature/droplets.mp3",
+          "icon": "💧"
+        },
+        {
+          "id": "moodist:nature/howling-wind",
+          "name": "Howling Wind",
+          "file": "moodist/nature/howling-wind.mp3",
+          "icon": "🌬️"
+        },
+        {
+          "id": "moodist:nature/jungle",
+          "name": "Jungle",
+          "file": "moodist/nature/jungle.mp3",
+          "icon": "🌴"
+        },
+        {
+          "id": "moodist:nature/river",
+          "name": "River",
+          "file": "moodist/nature/river.mp3",
+          "icon": "🌊"
+        },
+        {
+          "id": "moodist:nature/walk-in-snow",
+          "name": "Walk in Snow",
+          "file": "moodist/nature/walk-in-snow.mp3",
+          "icon": "❄️"
+        },
+        {
+          "id": "moodist:nature/walk-on-gravel",
+          "name": "Walk on Gravel",
+          "file": "moodist/nature/walk-on-gravel.mp3",
+          "icon": "🪨"
+        },
+        {
+          "id": "moodist:nature/walk-on-leaves",
+          "name": "Walk on Leaves",
+          "file": "moodist/nature/walk-on-leaves.mp3",
+          "icon": "🍂"
+        },
+        {
+          "id": "moodist:nature/waterfall",
+          "name": "Waterfall",
+          "file": "moodist/nature/waterfall.mp3",
+          "icon": "🏞️"
+        },
+        {
+          "id": "moodist:nature/waves",
+          "name": "Waves",
+          "file": "moodist/nature/waves.mp3",
+          "icon": "🌊"
+        },
+        {
+          "id": "moodist:nature/wind-in-trees",
+          "name": "Wind in Trees",
+          "file": "moodist/nature/wind-in-trees.mp3",
+          "icon": "🌲"
+        },
+        {
+          "id": "moodist:nature/wind",
+          "name": "Wind",
+          "file": "moodist/nature/wind.mp3",
+          "icon": "💨"
+        }
+      ]
+    },
+    {
+      "id": "moodist:rain",
+      "name": "Rain",
+      "icon": "🌧️",
+      "sounds": [
+        {
+          "id": "moodist:rain/heavy-rain",
+          "name": "Heavy Rain",
+          "file": "moodist/rain/heavy-rain.mp3",
+          "icon": "🌧️"
+        },
+        {
+          "id": "moodist:rain/light-rain",
+          "name": "Light Rain",
+          "file": "moodist/rain/light-rain.mp3",
+          "icon": "🌦️"
+        },
+        {
+          "id": "moodist:rain/rain-on-car-roof",
+          "name": "Rain on Car Roof",
+          "file": "moodist/rain/rain-on-car-roof.mp3",
+          "icon": "🚗"
+        },
+        {
+          "id": "moodist:rain/rain-on-leaves",
+          "name": "Rain on Leaves",
+          "file": "moodist/rain/rain-on-leaves.mp3",
+          "icon": "🍃"
+        },
+        {
+          "id": "moodist:rain/rain-on-tent",
+          "name": "Rain on Tent",
+          "file": "moodist/rain/rain-on-tent.mp3",
+          "icon": "⛺"
+        },
+        {
+          "id": "moodist:rain/rain-on-umbrella",
+          "name": "Rain on Umbrella",
+          "file": "moodist/rain/rain-on-umbrella.mp3",
+          "icon": "☂️"
+        },
+        {
+          "id": "moodist:rain/rain-on-window",
+          "name": "Rain on Window",
+          "file": "moodist/rain/rain-on-window.mp3",
+          "icon": "🪟"
+        },
+        {
+          "id": "moodist:rain/thunder",
+          "name": "Thunder",
+          "file": "moodist/rain/thunder.mp3",
+          "icon": "⛈️"
+        }
+      ]
+    },
+    {
+      "id": "moodist:animals",
+      "name": "Animals",
+      "icon": "🐾",
+      "sounds": [
+        {
+          "id": "moodist:animals/beehive",
+          "name": "Beehive",
+          "file": "moodist/animals/beehive.mp3",
+          "icon": "🐝"
+        },
+        {
+          "id": "moodist:animals/birds",
+          "name": "Birds",
+          "file": "moodist/animals/birds.mp3",
+          "icon": "🐦"
+        },
+        {
+          "id": "moodist:animals/cat-purring",
+          "name": "Cat Purring",
+          "file": "moodist/animals/cat-purring.mp3",
+          "icon": "🐈"
+        },
+        {
+          "id": "moodist:animals/chickens",
+          "name": "Chickens",
+          "file": "moodist/animals/chickens.mp3",
+          "icon": "🐓"
+        },
+        {
+          "id": "moodist:animals/cows",
+          "name": "Cows",
+          "file": "moodist/animals/cows.mp3",
+          "icon": "🐄"
+        },
+        {
+          "id": "moodist:animals/crickets",
+          "name": "Crickets",
+          "file": "moodist/animals/crickets.mp3",
+          "icon": "🦗"
+        },
+        {
+          "id": "moodist:animals/crows",
+          "name": "Crows",
+          "file": "moodist/animals/crows.mp3",
+          "icon": "🐦‍⬛"
+        },
+        {
+          "id": "moodist:animals/dog-barking",
+          "name": "Dog Barking",
+          "file": "moodist/animals/dog-barking.mp3",
+          "icon": "🐕"
+        },
+        {
+          "id": "moodist:animals/frog",
+          "name": "Frog",
+          "file": "moodist/animals/frog.mp3",
+          "icon": "🐸"
+        },
+        {
+          "id": "moodist:animals/horse-gallop",
+          "name": "Horse Gallop",
+          "file": "moodist/animals/horse-gallop.mp3",
+          "icon": "🐎"
+        },
+        {
+          "id": "moodist:animals/owl",
+          "name": "Owl",
+          "file": "moodist/animals/owl.mp3",
+          "icon": "🦉"
+        },
+        {
+          "id": "moodist:animals/seagulls",
+          "name": "Seagulls",
+          "file": "moodist/animals/seagulls.mp3",
+          "icon": "🕊️"
+        },
+        {
+          "id": "moodist:animals/sheep",
+          "name": "Sheep",
+          "file": "moodist/animals/sheep.mp3",
+          "icon": "🐑"
+        },
+        {
+          "id": "moodist:animals/whale",
+          "name": "Whale",
+          "file": "moodist/animals/whale.mp3",
+          "icon": "🐋"
+        },
+        {
+          "id": "moodist:animals/wolf",
+          "name": "Wolf",
+          "file": "moodist/animals/wolf.mp3",
+          "icon": "🐺"
+        },
+        {
+          "id": "moodist:animals/woodpecker",
+          "name": "Woodpecker",
+          "file": "moodist/animals/woodpecker.mp3",
+          "icon": "🪶"
+        }
+      ]
+    },
+    {
+      "id": "moodist:urban",
+      "name": "Urban",
+      "icon": "🏙️",
+      "sounds": [
+        {
+          "id": "moodist:urban/ambulance-siren",
+          "name": "Ambulance Siren",
+          "file": "moodist/urban/ambulance-siren.mp3",
+          "icon": "🚑"
+        },
+        {
+          "id": "moodist:urban/busy-street",
+          "name": "Busy Street",
+          "file": "moodist/urban/busy-street.mp3",
+          "icon": "🏙️"
+        },
+        {
+          "id": "moodist:urban/crowd",
+          "name": "Crowd",
+          "file": "moodist/urban/crowd.mp3",
+          "icon": "👥"
+        },
+        {
+          "id": "moodist:urban/fireworks",
+          "name": "Fireworks",
+          "file": "moodist/urban/fireworks.mp3",
+          "icon": "🎆"
+        },
+        {
+          "id": "moodist:urban/highway",
+          "name": "Highway",
+          "file": "moodist/urban/highway.mp3",
+          "icon": "🛣️"
+        },
+        {
+          "id": "moodist:urban/road",
+          "name": "Road",
+          "file": "moodist/urban/road.mp3",
+          "icon": "🚗"
+        },
+        {
+          "id": "moodist:urban/traffic",
+          "name": "Traffic",
+          "file": "moodist/urban/traffic.mp3",
+          "icon": "🚦"
+        }
+      ]
+    },
+    {
+      "id": "moodist:places",
+      "name": "Places",
+      "icon": "📍",
+      "sounds": [
+        {
+          "id": "moodist:places/airport",
+          "name": "Airport",
+          "file": "moodist/places/airport.mp3",
+          "icon": "🛫"
+        },
+        {
+          "id": "moodist:places/cafe",
+          "name": "Cafe",
+          "file": "moodist/places/cafe.mp3",
+          "icon": "☕"
+        },
+        {
+          "id": "moodist:places/carousel",
+          "name": "Carousel",
+          "file": "moodist/places/carousel.mp3",
+          "icon": "🎠"
+        },
+        {
+          "id": "moodist:places/church",
+          "name": "Church",
+          "file": "moodist/places/church.mp3",
+          "icon": "⛪"
+        },
+        {
+          "id": "moodist:places/construction-site",
+          "name": "Construction Site",
+          "file": "moodist/places/construction-site.mp3",
+          "icon": "🚧"
+        },
+        {
+          "id": "moodist:places/crowded-bar",
+          "name": "Crowded Bar",
+          "file": "moodist/places/crowded-bar.mp3",
+          "icon": "🍻"
+        },
+        {
+          "id": "moodist:places/laboratory",
+          "name": "Laboratory",
+          "file": "moodist/places/laboratory.mp3",
+          "icon": "🧪"
+        },
+        {
+          "id": "moodist:places/laundry-room",
+          "name": "Laundry Room",
+          "file": "moodist/places/laundry-room.mp3",
+          "icon": "🧺"
+        },
+        {
+          "id": "moodist:places/library",
+          "name": "Library",
+          "file": "moodist/places/library.mp3",
+          "icon": "📚"
+        },
+        {
+          "id": "moodist:places/night-village",
+          "name": "Night Village",
+          "file": "moodist/places/night-village.mp3",
+          "icon": "🌙"
+        },
+        {
+          "id": "moodist:places/office",
+          "name": "Office",
+          "file": "moodist/places/office.mp3",
+          "icon": "🏢"
+        },
+        {
+          "id": "moodist:places/restaurant",
+          "name": "Restaurant",
+          "file": "moodist/places/restaurant.mp3",
+          "icon": "🍽️"
+        },
+        {
+          "id": "moodist:places/subway-station",
+          "name": "Subway Station",
+          "file": "moodist/places/subway-station.mp3",
+          "icon": "🚇"
+        },
+        {
+          "id": "moodist:places/supermarket",
+          "name": "Supermarket",
+          "file": "moodist/places/supermarket.mp3",
+          "icon": "🛒"
+        },
+        {
+          "id": "moodist:places/temple",
+          "name": "Temple",
+          "file": "moodist/places/temple.mp3",
+          "icon": "🛕"
+        },
+        {
+          "id": "moodist:places/underwater",
+          "name": "Underwater",
+          "file": "moodist/places/underwater.mp3",
+          "icon": "🫧"
+        }
+      ]
+    },
+    {
+      "id": "moodist:transport",
+      "name": "Transport",
+      "icon": "🚆",
+      "sounds": [
+        {
+          "id": "moodist:transport/airplane",
+          "name": "Airplane",
+          "file": "moodist/transport/airplane.mp3",
+          "icon": "✈️"
+        },
+        {
+          "id": "moodist:transport/inside-a-train",
+          "name": "Inside a Train",
+          "file": "moodist/transport/inside-a-train.mp3",
+          "icon": "🚆"
+        },
+        {
+          "id": "moodist:transport/rowing-boat",
+          "name": "Rowing Boat",
+          "file": "moodist/transport/rowing-boat.mp3",
+          "icon": "🚣"
+        },
+        {
+          "id": "moodist:transport/sailboat",
+          "name": "Sailboat",
+          "file": "moodist/transport/sailboat.mp3",
+          "icon": "⛵"
+        },
+        {
+          "id": "moodist:transport/submarine",
+          "name": "Submarine",
+          "file": "moodist/transport/submarine.mp3",
+          "icon": "🚢"
+        },
+        {
+          "id": "moodist:transport/train",
+          "name": "Train",
+          "file": "moodist/transport/train.mp3",
+          "icon": "🚂"
+        }
+      ]
+    },
+    {
+      "id": "moodist:things",
+      "name": "Things",
+      "icon": "🧰",
+      "sounds": [
+        {
+          "id": "moodist:things/boiling-water",
+          "name": "Boiling Water",
+          "file": "moodist/things/boiling-water.mp3",
+          "icon": "🫖"
+        },
+        {
+          "id": "moodist:things/bubbles",
+          "name": "Bubbles",
+          "file": "moodist/things/bubbles.mp3",
+          "icon": "🫧"
+        },
+        {
+          "id": "moodist:things/ceiling-fan",
+          "name": "Ceiling Fan",
+          "file": "moodist/things/ceiling-fan.mp3",
+          "icon": "🌀"
+        },
+        {
+          "id": "moodist:things/clock",
+          "name": "Clock",
+          "file": "moodist/things/clock.mp3",
+          "icon": "🕰️"
+        },
+        {
+          "id": "moodist:things/dryer",
+          "name": "Dryer",
+          "file": "moodist/things/dryer.mp3",
+          "icon": "🌀"
+        },
+        {
+          "id": "moodist:things/keyboard",
+          "name": "Keyboard",
+          "file": "moodist/things/keyboard.mp3",
+          "icon": "⌨️"
+        },
+        {
+          "id": "moodist:things/morse-code",
+          "name": "Morse Code",
+          "file": "moodist/things/morse-code.mp3",
+          "icon": "📟"
+        },
+        {
+          "id": "moodist:things/paper",
+          "name": "Paper",
+          "file": "moodist/things/paper.mp3",
+          "icon": "📄"
+        },
+        {
+          "id": "moodist:things/singing-bowl",
+          "name": "Singing Bowl",
+          "file": "moodist/things/singing-bowl.mp3",
+          "icon": "🥣"
+        },
+        {
+          "id": "moodist:things/slide-projector",
+          "name": "Slide Projector",
+          "file": "moodist/things/slide-projector.mp3",
+          "icon": "🎥"
+        },
+        {
+          "id": "moodist:things/tuning-radio",
+          "name": "Tuning Radio",
+          "file": "moodist/things/tuning-radio.mp3",
+          "icon": "📻"
+        },
+        {
+          "id": "moodist:things/typewriter",
+          "name": "Typewriter",
+          "file": "moodist/things/typewriter.mp3",
+          "icon": "⌨️"
+        },
+        {
+          "id": "moodist:things/vinyl-effect",
+          "name": "Vinyl Effect",
+          "file": "moodist/things/vinyl-effect.mp3",
+          "icon": "💿"
+        },
+        {
+          "id": "moodist:things/washing-machine",
+          "name": "Washing Machine",
+          "file": "moodist/things/washing-machine.mp3",
+          "icon": "🧺"
+        },
+        {
+          "id": "moodist:things/wind-chimes",
+          "name": "Wind Chimes",
+          "file": "moodist/things/wind-chimes.mp3",
+          "icon": "🎐"
+        },
+        {
+          "id": "moodist:things/windshield-wipers",
+          "name": "Windshield Wipers",
+          "file": "moodist/things/windshield-wipers.mp3",
+          "icon": "🚘"
+        }
+      ]
+    },
+    {
+      "id": "moodist:noise",
+      "name": "Noise",
+      "icon": "🎚️",
+      "sounds": [
+        {
+          "id": "moodist:noise/brown-noise",
+          "name": "Brown Noise",
+          "file": "moodist/noise/brown-noise.wav",
+          "icon": "🟤"
+        },
+        {
+          "id": "moodist:noise/pink-noise",
+          "name": "Pink Noise",
+          "file": "moodist/noise/pink-noise.wav",
+          "icon": "🩷"
+        },
+        {
+          "id": "moodist:noise/white-noise",
+          "name": "White Noise",
+          "file": "moodist/noise/white-noise.wav",
+          "icon": "🌫️"
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "icon": "📦",
+      "sounds": [
+        {
+          "id": "legacy:birds",
+          "name": "Birds",
+          "file": "legacy/birds.ogg",
+          "icon": "🐦"
+        },
+        {
+          "id": "legacy:boat",
+          "name": "Boat",
+          "file": "legacy/boat.ogg",
+          "icon": "🛶"
+        },
+        {
+          "id": "legacy:city",
+          "name": "City",
+          "file": "legacy/city.ogg",
+          "icon": "🏙️"
+        },
+        {
+          "id": "legacy:coffee-shop",
+          "name": "Coffee Shop",
+          "file": "legacy/coffee-shop.ogg",
+          "icon": "☕"
+        },
+        {
+          "id": "legacy:fireplace",
+          "name": "Fireplace",
+          "file": "legacy/fireplace.ogg",
+          "icon": "🔥"
+        },
+        {
+          "id": "legacy:pink-noise",
+          "name": "Pink Noise",
+          "file": "legacy/pink-noise.ogg",
+          "icon": "🩷"
+        },
+        {
+          "id": "legacy:rain",
+          "name": "Rain",
+          "file": "legacy/rain.ogg",
+          "icon": "🌧️"
+        },
+        {
+          "id": "legacy:storm",
+          "name": "Storm",
+          "file": "legacy/storm.ogg",
+          "icon": "⛈️"
+        },
+        {
+          "id": "legacy:stream",
+          "name": "Stream",
+          "file": "legacy/stream.ogg",
+          "icon": "🏞️"
+        },
+        {
+          "id": "legacy:summer-night",
+          "name": "Summer Night",
+          "file": "legacy/summer-night.ogg",
+          "icon": "🦗"
+        },
+        {
+          "id": "legacy:train",
+          "name": "Train",
+          "file": "legacy/train.ogg",
+          "icon": "🚂"
+        },
+        {
+          "id": "legacy:waves",
+          "name": "Waves",
+          "file": "legacy/waves.ogg",
+          "icon": "🌊"
+        },
+        {
+          "id": "legacy:white-noise",
+          "name": "White Noise",
+          "file": "legacy/white-noise.ogg",
+          "icon": "🌫️"
+        },
+        {
+          "id": "legacy:wind",
+          "name": "Wind",
+          "file": "legacy/wind.ogg",
+          "icon": "💨"
+        }
+      ]
+    }
+  ]
+}

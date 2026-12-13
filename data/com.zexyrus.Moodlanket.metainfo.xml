@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.zexyrus.Moodlanket</id>
+  <name>Moodlanket</name>
+  <summary>Layer ambient sounds for focus, calm and sleep</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <developer id="com.zexyrus">
+    <name>Zexyrus</name>
+  </developer>
+  <launchable type="desktop-id">com.zexyrus.Moodlanket.desktop</launchable>
+  <description>
+    <p>A native GTK4 soundscape mixer inspired by Blanket and Moodist. Mix nature, rain, animals, places, transport, everyday sounds and noise. Create and share presets, import personal audio, set a sleep timer, and follow a guided breathing exercise.</p>
+  </description>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Utility</category>
+  </categories>
+  <url type="homepage">https://github.com/Zexyrus/moodlanket</url>
+  <url type="bugtracker">https://github.com/Zexyrus/moodlanket/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-13">
+      <description>
+        <p>First Moodlanket release: native GTK4 playback, 84 Moodist ambient sounds, 14 Blanket legacy sounds, shareable presets, editable icons and categories, custom sound ZIP packs, sleep timer, breathing exercise, dark/light themes and accent colors.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Moodlanket
+Comment=Layer ambient sounds for focus, calm and sleep
+Exec=moodlanket %U
+Icon=com.zexyrus.Moodlanket
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Utility;
+Keywords=ambient;sounds;focus;sleep;white noise;relax;
+StartupNotify=true

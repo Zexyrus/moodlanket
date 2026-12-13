@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Source/Flatpak launcher for Moodlanket."""
+from pathlib import Path
+import sys
+
+here = Path(__file__).resolve()
+sys.path.insert(0, "/app/lib/moodlanket")
+sys.path.insert(0, str(here.parent.parent))
+
+from moodlanket.__main__ import main
+
+raise SystemExit(main())
